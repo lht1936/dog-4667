@@ -2,24 +2,22 @@ import { Ingredient } from '../models/Ingredient';
 import { IngredientEditViewModel } from '../viewmodels/IngredientEditViewModel';
 import { IngredientManager } from '../models/IngredientManager';
 import router from '@ohos.router';
-import { InputType } from '@ohos.input';
-import { FontWeight } from '@ohos.text';
 
 @Entry
 @Component
 struct IngredientEditPage {
   private viewModel: IngredientEditViewModel = new IngredientEditViewModel();
   private isEdit: boolean = false;
-  
+
   @State name: string = '';
   @State quantity: number = 1;
   @State unit: string = '个';
   @State category: string = '蔬菜';
   @State expiryDate: string = new Date().toISOString().split('T')[0];
-  
+
   private categories: string[] = ['蔬菜', '水果', '肉类', '海鲜', '调料', '主食', '其他'];
   private units: string[] = ['个', '斤', '两', '克', '千克', '毫升', '升', '包', '盒'];
-  
+
   aboutToAppear() {
     const params = router.getParams();
     if (params && params['ingredient']) {
@@ -33,7 +31,7 @@ struct IngredientEditPage {
       this.expiryDate = ingredient.expiryDate;
     }
   }
-  
+
   build() {
     Column({
       space: 20
@@ -42,11 +40,10 @@ struct IngredientEditPage {
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 40 })
-      
+
       Column({
         space: 15
       }) {
-        // 食材名称
         Row({
           space: 10
         }) {
@@ -64,8 +61,7 @@ struct IngredientEditPage {
               this.name = value;
             })
         }
-        
-        // 数量
+
         Row({
           space: 10
         }) {
@@ -73,8 +69,7 @@ struct IngredientEditPage {
             .width(80)
             .fontSize(16)
           TextInput({
-            text: this.quantity.toString(),
-            type: InputType.Number
+            text: this.quantity.toString()
           })
             .width('100%')
             .height(40)
@@ -84,8 +79,7 @@ struct IngredientEditPage {
               this.quantity = parseFloat(value) || 1;
             })
         }
-        
-        // 单位
+
         Row({
           space: 10
         }) {
@@ -104,8 +98,7 @@ struct IngredientEditPage {
               this.unit = this.units[index];
             })
         }
-        
-        // 分类
+
         Row({
           space: 10
         }) {
@@ -124,8 +117,7 @@ struct IngredientEditPage {
               this.category = this.categories[index];
             })
         }
-        
-        // 保质期
+
         Row({
           space: 10
         }) {
@@ -146,7 +138,7 @@ struct IngredientEditPage {
         }
       }
       .padding({ left: 20, right: 20 })
-      
+
       Row({
         space: 20
       }) {
@@ -197,7 +189,7 @@ struct Dropdown {
   private options: string[];
   private onSelect: (index: number) => void;
   @State isOpen: boolean = false;
-  
+
   constructor(params: {
     value: string;
     options: string[];
@@ -207,7 +199,7 @@ struct Dropdown {
     this.options = params.options;
     this.onSelect = params.onSelect || (() => {});
   }
-  
+
   build() {
     Column() {
       Row({
@@ -226,7 +218,7 @@ struct Dropdown {
       .onClick(() => {
         this.isOpen = !this.isOpen;
       })
-      
+
       if (this.isOpen) {
         Column({
           space: 5

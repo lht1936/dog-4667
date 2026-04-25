@@ -1,8 +1,5 @@
 import { Recipe } from '../models/Recipe';
 import { RecipeManager } from '../models/RecipeManager';
-import { FontWeight } from '@ohos.text';
-import { FlexAlign } from '@ohos.layout';
-import { ScrollDirection } from '@ohos.scroll';
 
 @Entry
 @Component
@@ -11,17 +8,17 @@ struct RecipeListPage {
   @State filteredRecipes: Recipe[] = [];
   @State selectedCategory: string = '全部';
   @State categories: string[] = ['全部'];
-  
+
   aboutToAppear() {
     this.loadRecipes();
   }
-  
+
   loadRecipes() {
     this.recipes = RecipeManager.getRecipes();
     this.filteredRecipes = this.recipes;
     this.categories = ['全部', ...RecipeManager.getCategories()];
   }
-  
+
   filterByCategory(category: string) {
     this.selectedCategory = category;
     if (category === '全部') {
@@ -30,21 +27,20 @@ struct RecipeListPage {
       this.filteredRecipes = RecipeManager.getRecipesByCategory(category);
     }
   }
-  
+
   toggleFavorite(recipe: Recipe) {
     recipe.toggleFavorite();
     RecipeManager.updateRecipe(recipe);
     this.loadRecipes();
   }
-  
+
   build() {
     Column() {
       Text('菜谱列表')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 40, bottom: 20 })
-      
-      // 分类筛选
+
       Scroll() {
         Row({
           space: 10
@@ -64,8 +60,7 @@ struct RecipeListPage {
         .padding({ left: 20, right: 20, bottom: 20 })
       }
       .scrollable(ScrollDirection.Horizontal)
-      
-      // 菜谱列表
+
       Scroll() {
         Column({
           space: 15

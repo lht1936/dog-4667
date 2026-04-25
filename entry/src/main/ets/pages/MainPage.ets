@@ -1,6 +1,4 @@
 import router from '@ohos.router';
-import { FontWeight } from '@ohos.text';
-import { FlexAlign } from '@ohos.layout';
 
 @Entry
 @Component
@@ -12,14 +10,14 @@ struct MainPage {
     { name: '收藏菜谱', icon: '❤️', path: 'pages/FavoriteRecipePage' },
     { name: '一周计划', icon: '📅', path: 'pages/WeekPlanPage' }
   ];
-  
+
   build() {
     Column() {
       Text('食材管理助手')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 40, bottom: 40 })
-      
+
       Grid() {
         ForEach(this.tabs, (tab) => {
           GridItem() {

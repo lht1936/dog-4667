@@ -1,35 +1,32 @@
 import { Recipe } from '../models/Recipe';
 import { RecipeManager } from '../models/RecipeManager';
-import { FontWeight } from '@ohos.text';
-import { FlexAlign } from '@ohos.layout';
-import { ScrollDirection } from '@ohos.scroll';
 
 @Entry
 @Component
 struct FavoriteRecipePage {
   @State favoriteRecipes: Recipe[] = [];
-  
+
   aboutToAppear() {
     this.loadFavoriteRecipes();
   }
-  
+
   loadFavoriteRecipes() {
     this.favoriteRecipes = RecipeManager.getFavoriteRecipes();
   }
-  
+
   toggleFavorite(recipe: Recipe) {
     recipe.toggleFavorite();
     RecipeManager.updateRecipe(recipe);
     this.loadFavoriteRecipes();
   }
-  
+
   build() {
     Column() {
       Text('收藏菜谱')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 40, bottom: 20 })
-      
+
       if (this.favoriteRecipes.length === 0) {
         Text('暂无收藏菜谱')
           .fontSize(16)
