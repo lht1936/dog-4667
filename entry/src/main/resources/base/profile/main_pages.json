@@ -1,5 +1,13 @@
 {
   "src": [
-    "pages/Index"
+    "pages/Index",
+    "pages/MainPage",
+    "pages/IngredientListPage",
+    "pages/IngredientEditPage",
+    "pages/ExpiryAlertPage",
+    "pages/RecipeRecommendPage",
+    "pages/RecipeListPage",
+    "pages/FavoriteRecipePage",
+    "pages/WeekPlanPage"
   ]
 }
