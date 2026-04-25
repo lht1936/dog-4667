@@ -1,19 +1,19 @@
 import { Recipe } from './Recipe';
 
 export class RecipeManager {
-  private static readonly STORAGE_KEY = 'recipes';
-  
+  private static readonly STORAGE_KEY: string = 'recipes';
+
   static saveRecipes(recipes: Recipe[]): void {
     const json = JSON.stringify(recipes);
-    localStorage.setItem(this.STORAGE_KEY, json);
+    localStorage.setItem(RecipeManager.STORAGE_KEY, json);
   }
-  
+
   static getRecipes(): Recipe[] {
-    const json = localStorage.getItem(this.STORAGE_KEY);
+    const json = localStorage.getItem(RecipeManager.STORAGE_KEY);
     if (!json) {
-      return this.getMockRecipes();
+      return RecipeManager.getMockRecipes();
     }
-    
+
     const recipesData = JSON.parse(json);
     return recipesData.map((data: any) => {
       const recipe = new Recipe(
@@ -30,59 +30,59 @@ export class RecipeManager {
       return recipe;
     });
   }
-  
+
   static addRecipe(recipe: Recipe): void {
-    const recipes = this.getRecipes();
+    const recipes = RecipeManager.getRecipes();
     recipes.push(recipe);
-    this.saveRecipes(recipes);
+    RecipeManager.saveRecipes(recipes);
   }
-  
+
   static updateRecipe(updatedRecipe: Recipe): void {
-    const recipes = this.getRecipes();
+    const recipes = RecipeManager.getRecipes();
     const index = recipes.findIndex(r => r.id === updatedRecipe.id);
     if (index !== -1) {
       recipes[index] = updatedRecipe;
-      this.saveRecipes(recipes);
+      RecipeManager.saveRecipes(recipes);
     }
   }
-  
+
   static deleteRecipe(id: string): void {
-    const recipes = this.getRecipes();
+    const recipes = RecipeManager.getRecipes();
     const filteredRecipes = recipes.filter(r => r.id !== id);
-    this.saveRecipes(filteredRecipes);
+    RecipeManager.saveRecipes(filteredRecipes);
   }
-  
+
   static getFavoriteRecipes(): Recipe[] {
-    const recipes = this.getRecipes();
+    const recipes = RecipeManager.getRecipes();
     return recipes.filter(r => r.isFavorite);
   }
-  
+
   static getRecipesByCategory(category: string): Recipe[] {
-    const recipes = this.getRecipes();
+    const recipes = RecipeManager.getRecipes();
     return recipes.filter(r => r.category === category);
   }
-  
+
   static getCategories(): string[] {
-    const recipes = this.getRecipes();
+    const recipes = RecipeManager.getRecipes();
     const categories = new Set(recipes.map(r => r.category));
     return Array.from(categories);
   }
-  
+
   static recommendRecipes(availableIngredients: string[]): Recipe[] {
-    const recipes = this.getRecipes();
+    const recipes = RecipeManager.getRecipes();
     const ingredientNames = availableIngredients.map(ing => ing.toLowerCase());
-    
+
     const recipesWithScore = recipes.map(recipe => ({
       recipe,
       score: recipe.getMatchScore(ingredientNames)
     }));
-    
+
     return recipesWithScore
       .filter(item => item.score > 0)
       .sort((a, b) => b.score - a.score)
       .map(item => item.recipe);
   }
-  
+
   private static getMockRecipes(): Recipe[] {
     return [
       new Recipe(
