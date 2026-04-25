@@ -2,10 +2,6 @@ import { WeekPlan } from '../models/WeekPlan';
 import { WeekPlanManager } from '../models/WeekPlanManager';
 import { RecipeManager } from '../models/RecipeManager';
 import { Recipe } from '../models/Recipe';
-import { FontWeight } from '@ohos.text';
-import { FlexAlign } from '@ohos.layout';
-import { ScrollDirection } from '@ohos.scroll';
-import { AlertDialog } from '@ohos.alert';
 
 @Entry
 @Component
@@ -14,7 +10,7 @@ struct WeekPlanPage {
   @State recipes: Recipe[] = [];
   @State selectedDay: string = '';
   @State showRecipeDialog: boolean = false;
-  
+
   private days = [
     { en: 'Monday', zh: '周一' },
     { en: 'Tuesday', zh: '周二' },
@@ -24,12 +20,12 @@ struct WeekPlanPage {
     { en: 'Saturday', zh: '周六' },
     { en: 'Sunday', zh: '周日' }
   ];
-  
+
   aboutToAppear() {
     this.loadWeekPlan();
     this.loadRecipes();
   }
-  
+
   loadWeekPlan() {
     const currentWeekStart = WeekPlanManager.getCurrentWeekStartDate();
     const existingPlan = WeekPlanManager.getWeekPlanByStartDate(currentWeekStart);
@@ -39,42 +35,42 @@ struct WeekPlanPage {
       this.weekPlan = new WeekPlan(currentWeekStart);
     }
   }
-  
+
   loadRecipes() {
     this.recipes = RecipeManager.getRecipes();
   }
-  
+
   saveWeekPlan() {
     WeekPlanManager.saveWeekPlan(this.weekPlan);
   }
-  
+
   openRecipeDialog(day: string) {
     this.selectedDay = day;
     this.showRecipeDialog = true;
   }
-  
+
   addRecipeToDay(recipeId: string) {
     this.weekPlan.addRecipe(this.selectedDay, recipeId);
     this.saveWeekPlan();
     this.showRecipeDialog = false;
   }
-  
+
   removeRecipeFromDay(day: string, recipeId: string) {
     this.weekPlan.removeRecipe(day, recipeId);
     this.saveWeekPlan();
   }
-  
+
   getRecipeById(id: string): Recipe | undefined {
     return this.recipes.find(recipe => recipe.id === id);
   }
-  
+
   build() {
     Column() {
       Text('一周做饭计划')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 40, bottom: 20 })
-      
+
       Scroll() {
         Column({
           space: 20
@@ -99,7 +95,7 @@ struct WeekPlanPage {
                   })
               }
               .margin({ left: 20, right: 20, top: 10 })
-              
+
               const dayRecipes = this.weekPlan.getRecipesForDay(day.en);
               if (dayRecipes.length === 0) {
                 Text('暂无菜谱')
@@ -154,15 +150,14 @@ struct WeekPlanPage {
       }
       .scrollable(ScrollDirection.Vertical)
       .height('100%')
-      
-      // 菜谱选择对话框
+
       if (this.showRecipeDialog) {
         Column() {
           Text('选择菜谱')
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .margin({ top: 20, bottom: 10 })
-          
+
           Scroll() {
             Column({
               space: 10
@@ -193,7 +188,7 @@ struct WeekPlanPage {
           }
           .height(300)
           .scrollable(ScrollDirection.Vertical)
-          
+
           Button('取消')
             .width('80%')
             .height(45)

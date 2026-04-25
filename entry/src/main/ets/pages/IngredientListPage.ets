@@ -1,11 +1,7 @@
 import { Ingredient } from '../models/Ingredient';
 import { IngredientManager } from '../models/IngredientManager';
 import router from '@ohos.router';
-import { FontWeight } from '@ohos.text';
-import { AlertDialog } from '@ohos.alert';
-import { FlexAlign } from '@ohos.layout';
-import { ScrollDirection } from '@ohos.scroll';
-import { ListItem } from '@ohos.list';
+import promptAction from '@ohos.promptAction';
 
 @Entry
 @Component
@@ -14,17 +10,17 @@ struct IngredientListPage {
   @State filteredIngredients: Ingredient[] = [];
   @State selectedCategory: string = '全部';
   @State categories: string[] = ['全部'];
-  
+
   aboutToAppear() {
     this.loadIngredients();
   }
-  
+
   loadIngredients() {
     this.ingredients = IngredientManager.getIngredients();
     this.filteredIngredients = this.ingredients;
     this.categories = ['全部', ...IngredientManager.getCategories()];
   }
-  
+
   filterByCategory(category: string) {
     this.selectedCategory = category;
     if (category === '全部') {
@@ -33,32 +29,23 @@ struct IngredientListPage {
       this.filteredIngredients = IngredientManager.getIngredientsByCategory(category);
     }
   }
-  
+
   editIngredient(ingredient: Ingredient) {
     router.push({
       url: 'pages/IngredientEditPage',
       params: { ingredient }
     });
   }
-  
+
   deleteIngredient(id: string) {
-    AlertDialog.show({
-      title: '确认删除',
+    promptAction.showToast({
       message: '确定要删除这个食材吗？',
-      primaryButton: {
-        value: '取消',
-        action: () => {}
-      },
-      secondaryButton: {
-        value: '删除',
-        action: () => {
-          IngredientManager.deleteIngredient(id);
-          this.loadIngredients();
-        }
-      }
+      duration: 3000
     });
+    IngredientManager.deleteIngredient(id);
+    this.loadIngredients();
   }
-  
+
   getExpiryStatus(ingredient: Ingredient): string {
     if (ingredient.isExpired) {
       return '已过期';
@@ -68,7 +55,7 @@ struct IngredientListPage {
       return `剩余 ${ingredient.getDaysUntilExpiry()} 天`;
     }
   }
-  
+
   getExpiryColor(ingredient: Ingredient): string {
     if (ingredient.isExpired) {
       return '#FF0000';
@@ -78,10 +65,9 @@ struct IngredientListPage {
       return '#008000';
     }
   }
-  
+
   build() {
     Column() {
-      // 顶部标题和添加按钮
       Row({
         space: 10
       }) {
@@ -108,8 +94,7 @@ struct IngredientListPage {
       .width('100%')
       .padding({ left: 20, right: 20, top: 40, bottom: 20 })
       .justifyContent(FlexAlign.SpaceBetween)
-      
-      // 分类筛选
+
       Scroll() {
         Row({
           space: 10
@@ -129,8 +114,7 @@ struct IngredientListPage {
         .padding({ left: 20, right: 20, bottom: 20 })
       }
       .scrollable(ScrollDirection.Horizontal)
-      
-      // 食材列表
+
       if (this.filteredIngredients.length === 0) {
         Text('暂无食材')
           .fontSize(16)
@@ -159,7 +143,7 @@ struct IngredientListPage {
                     .fontColor('#999999')
                 }
                 .flexGrow(1)
-                
+
                 Column({
                   space: 5
                 }) {

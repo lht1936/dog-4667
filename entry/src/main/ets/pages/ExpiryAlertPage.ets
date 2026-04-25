@@ -1,23 +1,21 @@
 import { Ingredient } from '../models/Ingredient';
 import { IngredientManager } from '../models/IngredientManager';
-import { FontWeight } from '@ohos.text';
-import { FlexAlign } from '@ohos.layout';
 
 @Entry
 @Component
 struct ExpiryAlertPage {
   @State nearExpiryIngredients: Ingredient[] = [];
   @State expiredIngredients: Ingredient[] = [];
-  
+
   aboutToAppear() {
     this.loadExpiryIngredients();
   }
-  
+
   loadExpiryIngredients() {
     this.nearExpiryIngredients = IngredientManager.getNearExpiryIngredients();
     this.expiredIngredients = IngredientManager.getExpiredIngredients();
   }
-  
+
   getExpiryStatus(ingredient: Ingredient): string {
     if (ingredient.isExpired) {
       return '已过期';
@@ -27,7 +25,7 @@ struct ExpiryAlertPage {
       return `剩余 ${ingredient.getDaysUntilExpiry()} 天`;
     }
   }
-  
+
   getExpiryColor(ingredient: Ingredient): string {
     if (ingredient.isExpired) {
       return '#FF0000';
@@ -37,15 +35,14 @@ struct ExpiryAlertPage {
       return '#008000';
     }
   }
-  
+
   build() {
     Column() {
       Text('过期提醒')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 40, bottom: 20 })
-      
-      // 已过期食材
+
       if (this.expiredIngredients.length > 0) {
         Column({
           space: 10
@@ -54,7 +51,7 @@ struct ExpiryAlertPage {
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .margin({ left: 20, top: 10, bottom: 10 })
-          
+
           ForEach(this.expiredIngredients, (ingredient: Ingredient) => {
             Row({
               space: 15
@@ -70,7 +67,7 @@ struct ExpiryAlertPage {
                   .fontColor('#666666')
               }
               .flexGrow(1)
-              
+
               Text(this.getExpiryStatus(ingredient))
                 .fontSize(14)
                 .fontColor(this.getExpiryColor(ingredient))
@@ -89,8 +86,7 @@ struct ExpiryAlertPage {
           })
         }
       }
-      
-      // 即将过期食材
+
       if (this.nearExpiryIngredients.length > 0) {
         Column({
           space: 10
@@ -99,7 +95,7 @@ struct ExpiryAlertPage {
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .margin({ left: 20, top: 20, bottom: 10 })
-          
+
           ForEach(this.nearExpiryIngredients, (ingredient: Ingredient) => {
             Row({
               space: 15
@@ -115,7 +111,7 @@ struct ExpiryAlertPage {
                   .fontColor('#666666')
               }
               .flexGrow(1)
-              
+
               Text(this.getExpiryStatus(ingredient))
                 .fontSize(14)
                 .fontColor(this.getExpiryColor(ingredient))
@@ -134,8 +130,7 @@ struct ExpiryAlertPage {
           })
         }
       }
-      
-      // 无过期食材提示
+
       if (this.expiredIngredients.length === 0 && this.nearExpiryIngredients.length === 0) {
         Text('暂无过期食材')
           .fontSize(16)

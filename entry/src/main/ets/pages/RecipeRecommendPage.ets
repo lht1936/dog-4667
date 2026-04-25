@@ -1,33 +1,30 @@
 import { Recipe } from '../models/Recipe';
 import { RecipeManager } from '../models/RecipeManager';
 import { IngredientManager } from '../models/IngredientManager';
-import { FontWeight } from '@ohos.text';
-import { FlexAlign } from '@ohos.layout';
-import { ScrollDirection } from '@ohos.scroll';
 
 @Entry
 @Component
 struct RecipeRecommendPage {
   @State recommendedRecipes: Recipe[] = [];
   @State availableIngredients: string[] = [];
-  
+
   aboutToAppear() {
     this.loadRecommendedRecipes();
   }
-  
+
   loadRecommendedRecipes() {
     const ingredients = IngredientManager.getIngredients();
     this.availableIngredients = ingredients.map(ing => ing.name);
     this.recommendedRecipes = RecipeManager.recommendRecipes(this.availableIngredients);
   }
-  
+
   build() {
     Column() {
       Text('菜谱推荐')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 40, bottom: 20 })
-      
+
       if (this.availableIngredients.length === 0) {
         Text('请先添加食材，再查看推荐菜谱')
           .fontSize(16)
